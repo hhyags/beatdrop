@@ -432,7 +432,7 @@
                     navbar.style.background='rgba(2,26,58,0.95)';
                     navbar.style.backdropFilter='blur(10px)';
                 } else{
-                    navbar.style.background=var('--bg-navy');
+                    navbar.style.background=getComputedStyle(document.documentElement).getPropertyValue('--bg-navy');
                     navbar.style.backdropFilter='none';
                 }
             });
