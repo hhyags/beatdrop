@@ -1,0 +1,95 @@
+body {
+    background-color: #0c0c20;
+    color: #eaf1ff;
+    font-family: 'Arial', sans-serif;
+}
+.navbar {
+    background: #021a3a;
+    border-bottom: 2px solid #243b55;
+}
+.nav-menu a {
+    color: #a9c1f9;
+}
+.nav-menu a:hover {
+    color: #57abff;
+}
+.nav-brand h1 {
+    color: #15bafa;
+}
+.nav-logo {
+    height: 32px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg,#021a3a 85%, #1043a8 100%);
+    color: #eaf1ff;
+}
+.cta-button {
+    background: linear-gradient(135deg,#1d71f2,#16389e);
+    color: #fff;
+}
+.cta-button:hover {
+    background: linear-gradient(135deg,#16389e,#1d71f2);
+    box-shadow: 0 10px 25px rgba(21,186,250,0.3);
+}
+.section-title {
+    color: #57abff;
+}
+.beat-card,
+.enhanced-card {
+    background: #16213e;
+    border: 1px solid #25344f;
+    color: #e8f2ff;
+}
+.beat-card h3,
+.beat-card .beat-info {
+    color: #a9c1f9;
+}
+.beat-type {
+    background: #1043a8;
+    color: #eaf1ff;
+}
+.beat-instrument,
+.upload-instrument,
+.hero-instrument,
+.about-instrument,
+.contact-instrument {
+    max-width: 60px; margin: 10px auto;
+    display: block;
+}
+
+.upload-section {
+    background: #0e1630;
+}
+.drop-zone {
+    border: 2px dashed #1043a8;
+    background: #101d3b;
+}
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: #57abff;
+    background: #183885;
+}
+.notification {
+    background-color: #1043a8;
+    color: #fff;
+}
+.notification-success { background: #1d71f2;}
+.notification-warning { background: #d18800;}
+.notification-error { background: #aa1742;}
+.notification-info { background: #0a98f5;}
+footer {
+    background: #021a3a;
+    color: #fff;
+}
+@media (max-width: 768px) {
+    .beats-grid { grid-template-columns: 1fr; }
+    .nav-menu { flex-direction: column; gap: 1rem; }
+    .navbar { flex-direction: column; padding: 1rem; }
+    .hero-content h2 { font-size: 32px; }
+}
+
+

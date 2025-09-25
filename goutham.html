@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatDrop - Premium Music Beats</title>
+    <style>
+        :root {
+            --bg-dark: #0c0c20;
+            --bg-navy: #021a3a;
+            --bg-blue: #1043a8;
+            --text-light: #eaf1ff;
+            --text-blue: #57abff;
+            --accent: #15bafa;
+            --card: #16213e;
+            --card-border: #25344f;
+            --button: #1d71f2;
+            --button-dark: #16389e;
+        }
+        body {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Arial', sans-serif;
+        }
+        .navbar {
+            background: var(--bg-navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-logo { height: 32px; }
+        .nav-brand h1 { color: var(--accent); font-size: 24px; font-weight: bold; }
+        .nav-menu { list-style: none; display: flex; gap: 2rem; margin: 0; }
+        .nav-menu a { text-decoration: none; color: #a9c1f9; font-weight: 500; transition: color 0.3s; }
+        .nav-menu a:hover { color: var(--text-blue); }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--bg-navy) 65%, var(--bg-blue) 100%);
+            color: var(--text-light);
+            text-align: center;
+            padding: 130px 20px 70px;
+            margin-top: 70px;
+        }
+        .hero-content h2 { font-size: 48px; margin-bottom: 20px; color: var(--text-blue); }
+        .hero-content p { font-size: 20px; margin-bottom: 30px; }
+        .hero-instrument { max-width: 100px; margin-bottom: 20px; }
+        .cta-button {
+            background: linear-gradient(135deg, var(--button), var(--button-dark));
+            color: #fff; padding: 15px 30px; border-radius: 25px; text-decoration: none; font-weight: bold;
+            font-size: 16px; border: none; cursor: pointer; transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .cta-button:hover { background: linear-gradient(135deg,var(--button-dark),var(--button)); box-shadow: 0 10px 25px #15bafa55; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px;}
+        .section-title { font-size: 36px; color: var(--text-blue); margin-bottom: 38px; text-align: center;}
+        .beats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0; }
+        .beat-card,.enhanced-card {
+            background: var(--card); border-radius: 15px; border: 1px solid var(--card-border); text-align: center;
+            box-shadow: 0 5px 15px #0001; transition: all 0.3s; color: #e8f2ff; padding: 25px;
+        }
+        .beat-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px #0002; }
+        .beat-card h3, .beat-card .beat-info { color: #a9c1f9;}
+        .beat-type { background: var(--bg-blue); color: var(--text-light); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: bold; }
+        .beat-instrument, .upload-instrument, .hero-instrument, .about-instrument, .contact-instrument { max-width: 50px; margin: 10px auto; display: block;}
+        .upload-section { background: #0e1630; text-align:center; padding: 70px 0;}
+        .drop-zone { border: 2px dashed var(--bg-blue); border-radius: 10px; background: #101d3b;
+            padding: 40px 20px; text-align: center; cursor: pointer; margin-bottom: 20px;}
+        .drop-zone:hover,.drop-zone.drag-over {border-color: var(--text-blue); background: #183885;}
+        .drop-icon { font-size: 48px; margin-bottom: 20px; }
+        .notification {
+            position: fixed; top: 20px; right: 20px; padding: 15px 20px; border-radius: 5px; color: white;
+            font-weight: bold; z-index: 1000; opacity: 0; transform: translateY(-20px); transition: all 0.3s;
+            background: var(--bg-blue);
+        }
+        .notification-success { background: var(--button);}
+        .notification-warning { background: #d18800;}
+        .notification-error { background: #aa1742;}
+        .notification-info { background: #0a98f5;}
+        footer { background: var(--bg-navy); color: #fff; text-align: center; padding: 20px 0;}
+        @media (max-width:768px) {
+            .beats-grid{grid-template-columns:1fr;}
+            .navbar{flex-direction: column; padding: 1rem;}
+            .nav-menu{flex-direction: column; gap: 1rem;}
+            .hero-content h2 { font-size:32px;}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <!-- Guitar SVG -->
+                <span class="nav-logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="16" fill="#15bafa"/>
+                        <rect x="12" y="9" width="8" height="14" rx="4" fill="#fff"/>
+                        <rect x="14" y="4" width="4" height="8" rx="2" fill="#fff"/>
+                        <ellipse cx="16" cy="23" rx="3" ry="2" fill="#021a3a"/>
+                    </svg>
+                </span>
+                <h1>BeatDrop</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#beats">Beats</a></li>
+                <li><a href="#upload">Upload</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h2>Premium Music Beats for Your Next Project</h2>
+            <p>Download or upload your beats with ease.</p>
+            <!-- Piano SVG -->
+            <span class="hero-instrument">
+                <svg width="70" height="40" viewBox="0 0 70 40"><rect width="70" height="20" fill="#1d71f2"/><rect y="20" width="70" height="20" fill="#fff"/><rect x="4" y="20" width="8" height="12" fill="#16389e"/><rect x="18" y="20" width="8" height="16" fill="#16389e"/><rect x="32" y="20" width="8" height="14" fill="#16389e"/><rect x="46" y="20" width="8" height="12" fill="#16389e"/><rect x="60" y="20" width="6" height="15" fill="#16389e"/></svg>
+            </span>
+            <a href="#beats" class="cta-button">Explore Beats</a>
+        </div>
+    </section>
+
+    <section id="beats" class="beats-section container">
+        <h2 class="section-title">Featured Beats</h2>
+        <div class="beats-grid">
+            <div class="beat-card">
+                <!-- Drum SVG -->
+                <span class="beat-instrument">
+                    <svg width="52" height="32" viewBox="0 0 52 32"><ellipse cx="26" cy="14" rx="20" ry="12" fill="#1d71f2"/><ellipse cx="26" cy="22" rx="18" ry="7" fill="#fff"/><rect x="6" y="13" width="40" height="3" fill="#16389e"/></svg>
+                </span>
+                <h3>Hip-Hop Vibes</h3>
+                <p class="beat-info">Hip-Hop | 85 BPM</p>
+                <audio controls>
+                    <source src="sample-hiphop.mp3" type="audio/mp3">
+                    Your browser does not support the audio element.
+                </audio>
+                <div class="beat-actions">
+                    <button class="action-btn download-btn" onclick="showNotification('Demo beat - Full version available for purchase','info')">📥 Preview</button>
+                </div>
+            </div>
+            <div class="beat-card">
+                <!-- Guitar SVG -->
+                <span class="beat-instrument">
+                    <svg width="52" height="32" viewBox="0 0 52 32"><circle cx="12" cy="16" r="10" fill="#15bafa"/><rect x="20" y="12" width="18" height="8" rx="4" fill="#fff"/><rect x="40" y="9" width="8" height="14" rx="4" fill="#fff"/><ellipse cx="46" cy="24" rx="3" ry="2" fill="#021a3a"/></svg>
+                </span>
+                <h3>Electronic Dreams</h3>
+                <p class="beat-info">Electronic | 128 BPM</p>
+                <audio controls>
+                    <source src="sample-electronic.mp3" type="audio/mp3">
+                    Your browser does not support the audio element.
+                </audio>
+                <div class="beat-actions">
+                    <button class="action-btn download-btn" onclick="showNotification('Demo beat - Full version available for purchase','info')">📥 Preview</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="upload" class="upload-section container">
+        <h2 class="section-title">Upload Your Beats</h2>
+        <!-- Violin SVG -->
+        <span class="upload-instrument">
+            <svg width="44" height="44" viewBox="0 0 44 44"><ellipse cx="14" cy="34" rx="10" ry="6" fill="#1d71f2"/><rect x="20" y="6" width="10" height="32" rx="5" fill="#fff"/><rect x="30" y="2" width="8" height="12" rx="4" fill="#15bafa"/><ellipse cx="34" cy="38" rx="4" ry="3" fill="#16389e"/></svg>
+        </span>
+        <div class="upload-ui">
+            <div class="drop-zone">
+                <div class="drop-icon">🎵</div>
+                <h3>Drag & Drop your music files here</h3>
+                <p>or click to browse files</p>
+                <p class="supported-formats">Supports: MP3, WAV, OGG, M4A, AAC (Max 10MB each)</p>
+            </div>
+            <input id="audioFile" type="file" accept="audio/*" multiple />
+            <button id="uploadBtn" class="cta-button" disabled>Upload</button>
+        </div>
+        <h3>Your Uploaded Beats</h3>
+        <div id="uploadedList" class="beats-grid"></div>
+    </section>
+
+    <section id="about" class="about-section container">
+        <h2 class="section-title">About BeatDrop</h2>
+        <!-- Piano SVG -->
+        <span class="about-instrument">
+            <svg width="54" height="32" viewBox="0 0 54 32"><rect width="54" height="10" fill="#1d71f2"/><rect y="10" width="54" height="22" fill="#fff"/><rect x="6" y="10" width="8" height="14" fill="#16389e"/><rect x="20" y="10" width="8" height="18" fill="#16389e"/><rect x="34" y="10" width="8" height="16" fill="#16389e"/><rect x="48" y="10" width="6" height="13" fill="#16389e"/></svg>
+        </span>
+        <p>
+            BeatDrop is a premium platform for musicians to share, discover, and download high-quality beats. Our mission: connect artists worldwide and provide the best tools for music creation and collaboration.
+        </p>
+    </section>
+
+    <section id="contact" class="contact-section container">
+        <h2 class="section-title">Get In Touch</h2>
+        <!-- Drums SVG -->
+        <span class="contact-instrument">
+            <svg width="52" height="24" viewBox="0 0 52 24"><ellipse cx="26" cy="12" rx="20" ry="8" fill="#1d71f2"/><ellipse cx="26" cy="18" rx="16" ry="5" fill="#fff"/><rect x="8" y="11" width="36" height="2" fill="#16389e"/></svg>
+        </span>
+        <p>Questions or support: <strong>support@beatdrop.com</strong></p>
+        <p>Follow us on social media for the latest beats and updates!</p>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BeatDrop. All rights reserved. | Made with ❤️ for music creators</p>
+        </div>
+    </footer>
+    <script>
+        // ---- JS: BeatDrop client-side uploader ----
+        const audioFileInput = document.getElementById('audioFile');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const uploadedList = document.getElementById('uploadedList');
+        let uploadedBeats = [];
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSmoothScrolling();
+            setupUploadFunctionality();
+            setupNavbarScrollEffect();
+            setupDragAndDrop();
+        });
+        function prettyTypeFromFile(name, type) {
+            const t = (type || '').toLowerCase();
+            const ext = (name.split('.').pop() || '').toLowerCase();
+            if (t.includes('mpeg') || ext === 'mp3') return 'MP3';
+            if (t.includes('x-wav') || t.includes('wav') || ext === 'wav') return 'WAV';
+            if (t.includes('ogg') || ext === 'ogg') return 'OGG';
+            if (t.includes('aac') || ext === 'aac') return 'AAC';
+            if (t.includes('mp4') || ext === 'm4a') return 'M4A';
+            return (ext || 'AUDIO').toUpperCase();
+        }
+        function validateSingleFile(file) {
+            const type = (file.type || '').toLowerCase();
+            const ext = (file.name.split('.').pop() || '').toLowerCase();
+            const allowedMime = new Set([
+                'audio/mpeg','audio/mp3','audio/wav','audio/x-wav',
+                'audio/ogg','audio/mp4','audio/aac'
+            ]);
+            const allowedExt = new Set(['mp3','wav','ogg','m4a','aac']);
+            const maxSize = 10 * 1024 * 1024;
+            return (allowedMime.has(type) || allowedExt.has(ext)) && file.size <= maxSize;
+        }
+        function setupSmoothScrolling() {
+            const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetSection = document.querySelector(this.getAttribute('href'));
+                    if (targetSection) targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        }
+        function setupUploadFunctionality() {
+            uploadBtn.addEventListener('click', handleUpload);
+            audioFileInput.addEventListener('change', handleFileSelection);
+            audioFileInput.setAttribute('multiple','true');
+        }
+        function setupDragAndDrop() {
+            const dropZone = document.querySelector('.drop-zone');
+            ['dragenter','dragover','dragleave','drop'].forEach(eName => {
+                dropZone.addEventListener(eName, e => { e.preventDefault(); e.stopPropagation(); }, false);
+            });
+            ['dragenter','dragover'].forEach(eName => {
+                dropZone.addEventListener(eName, () => dropZone.classList.add('drag-over'), false);
+            });
+            ['dragleave','drop'].forEach(eName => {
+                dropZone.addEventListener(eName, () => dropZone.classList.remove('drag-over'), false);
+            });
+            dropZone.addEventListener('drop', e=>handleMultipleFiles(Array.from(e.dataTransfer.files)), false);
+            dropZone.addEventListener('click', () => audioFileInput.click());
+        }
+        function handleFileSelection(e) { handleMultipleFiles(Array.from(e.target.files)); }
+        function handleMultipleFiles(files) {
+            const validFiles = [], invalidFiles = [];
+            files.forEach(file => validateSingleFile(file) ? validFiles.push(file):invalidFiles.push(file.name));
+            if (invalidFiles.length>0) showNotification('Invalid files: '+invalidFiles.join(', '),'warning');
+            if (validFiles.length>0) {
+                uploadBtn.disabled=false;
+                uploadBtn.textContent = `Upload ${validFiles.length} file(s)`;
+                uploadBtn.validFiles=validFiles;
+            }
+        }
+        function handleUpload() {
+            const files = uploadBtn.validFiles || Array.from(audioFileInput.files);
+            if (!files || files.length===0) {
+                showNotification('Please select audio files first','warning');
+                return;
+            }
+            uploadBtn.textContent = 'Uploading...'; uploadBtn.disabled=true;
+            const progressContainer = createProgressContainer();
+            files.forEach((file, idx) => processFileUpload(file, idx, files.length, progressContainer));
+        }
+        function createProgressContainer() {
+            const container = document.createElement('div');
+            container.className = 'upload-progress-container';
+            container.innerHTML = `<h4>Upload Progress</h4><div class="progress-list"></div>`;
+            document.querySelector('.upload-ui').appendChild(container);
+            return container;
+        }
+        function processFileUpload(file, idx, total, progressContainer) {
+            const progressItem = document.createElement('div');
+            progressItem.className = 'progress-item';
+            progressItem.innerHTML = `
+                <span class="file-name">${file.name}</span>
+                <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                <span class="progress-status">Processing...</span>`;
+            progressContainer.querySelector('.progress-list').appendChild(progressItem);
+            let progress = 0;
+            const progressBar = progressItem.querySelector('.progress-fill');
+            const statusSpan = progressItem.querySelector('.progress-status');
+            const progressInterval = setInterval(() => {
+                progress += Math.random()*30;
+                if(progress>=100){
+                    progress=100;clearInterval(progressInterval);
+                    completeFileUpload(file, progressItem, statusSpan);
+                    if(idx===total-1) finalizeUpload(progressContainer);
+                }
+                progressBar.style.width = progress+'%';
+            },200);
+        }
+        function completeFileUpload(file, progressItem, statusSpan) {
+            const fileURL = URL.createObjectURL(file);
+            const audio = new Audio(); audio.src=fileURL;
+            audio.addEventListener('loadedmetadata',()=>{
+                const newBeat = {
+                    id: Date.now()+Math.random(),
+                    name: file.name.replace(/\.[^/.]+$/,""),
+                    fileName: file.name,
+                    url: fileURL,
+                    uploadDate: new Date().toLocaleDateString(),
+                    duration: formatDuration(audio.duration),
+                    size: formatFileSize(file.size),
+                    type: file.type
+                };
+                uploadedBeats.push(newBeat);
+                createEnhancedBeatCard(newBeat, uploadedList);
+                statusSpan.textContent='✓ Uploaded';statusSpan.style.color='#1d71f2';
+                progressItem.style.backgroundColor='#183885';
+            });
+            audio.addEventListener('error',()=>{
+                statusSpan.textContent='✗ Failed';statusSpan.style.color='#aa1742';
+                progressItem.style.backgroundColor='#1d71f2';
+            });
+        }
+        function finalizeUpload(progressContainer) {
+            audioFileInput.value='';uploadBtn.textContent='Upload';
+            uploadBtn.disabled=true;uploadBtn.validFiles=null;
+            showNotification('Successfully uploaded beats!','success');
+            setTimeout(()=>{ if(progressContainer.parentElement) progressContainer.remove(); },3000);
+        }
+        function formatDuration(seconds){
+            const mins=Math.floor(seconds/60),secs=Math.floor(seconds%60);
+            return `${mins}:${secs.toString().padStart(2,'0')}`;
+        }
+        function formatFileSize(bytes){
+            if(bytes===0)return'0 Bytes';
+            const k=1024,sizes=['Bytes','KB','MB','GB'];
+            const i=Math.floor(Math.log(bytes)/Math.log(k));
+            return parseFloat((bytes/Math.pow(k,i)).toFixed(2))+' '+sizes[i];
+        }
+        function createEnhancedBeatCard(beat, container) {
+            const beatCard=document.createElement('div');
+            beatCard.className='beat-card enhanced-card';
+            beatCard.setAttribute('data-beat-id',beat.id);
+            beatCard.innerHTML=`
+                <div class="beat-header">
+                    <h3>${beat.name}</h3>
+                    <span class="beat-type">${prettyTypeFromFile(beat.fileName,beat.type)}</span>
+                </div>
+                <div class="beat-metadata">
+                    <p class="beat-info">📅 ${beat.uploadDate} | ⏱️ ${beat.duration} | 📁 ${beat.size}</p>
+                </div>
+                <div class="audio-container">
+                    <audio controls preload="metadata">
+                        <source src="${beat.url}" type="${beat.type}">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+                <div class="beat-actions">
+                    <button class="action-btn download-btn" onclick="downloadBeat('${beat.url}','${beat.fileName}')">📥 Download</button>
+                    <button class="action-btn play-btn" onclick="togglePlayPause(${beat.id})">▶️ Play</button>
+                    <button class="action-btn delete-btn" onclick="deleteBeat(${beat.id})">🗑️ Delete</button>
+                </div>
+                <div class="beat-waveform"><div class="waveform-placeholder">🎵 Audio waveform</div></div>
+            `;
+            container.appendChild(beatCard);
+            beatCard.style.opacity='0';beatCard.style.transform='translateY(20px)';
+            setTimeout(()=>{ beatCard.style.transition='all 0.3s';beatCard.style.opacity='1';beatCard.style.transform='translateY(0)'; },100);
+        }
+        function togglePlayPause(beatId) {
+            const beatCard=document.querySelector(`[data-beat-id="${beatId}"]`);
+            const audio=beatCard.querySelector('audio');
+            const playBtn=beatCard.querySelector('.play-btn');
+            if(audio.paused){
+                document.querySelectorAll('audio').forEach(a=>{if(a!==audio)a.pause();});
+                document.querySelectorAll('.play-btn').forEach(btn=>{btn.innerHTML='▶️ Play';});
+                audio.play();playBtn.innerHTML='⏸️ Pause';
+            } else{
+                audio.pause();playBtn.innerHTML='▶️ Play';
+            }
+            audio.addEventListener('ended',()=>{playBtn.innerHTML='▶️ Play';});
+        }
+        function downloadBeat(url,filename) {
+            const a=document.createElement('a');
+            a.href=url;a.download=filename;document.body.appendChild(a);
+            a.click();document.body.removeChild(a);
+            showNotification('Download started!','info');
+        }
+        function deleteBeat(beatId){
+            if(confirm('Are you sure you want to delete this beat?')){
+                const beatCard=document.querySelector(`[data-beat-id="${beatId}"]`);
+                if(beatCard){
+                    const audio=beatCard.querySelector('audio');
+                    const src=audio?.currentSrc||audio?.src;
+                    if(src&&src.startsWith('blob:')){try{URL.revokeObjectURL(src);}catch(_){}}
+                    beatCard.remove();
+                }
+                uploadedBeats=uploadedBeats.filter(beat=>beat.id!==beatId);
+                showNotification('Beat deleted successfully!','success');
+            }
+        }
+        window.addEventListener('beforeunload',()=>{
+            document.querySelectorAll('#uploadedList audio').forEach(a=>{
+                const s=a.currentSrc||a.src;
+                if(s&&s.startsWith('blob:')){try{URL.revokeObjectURL(s);}catch(_){}}
+            });
+        });
+        function setupNavbarScrollEffect(){
+            window.addEventListener('scroll', function(){
+                const navbar=document.querySelector('.navbar');
+                if(window.scrollY>100){
+                    navbar.style.background='rgba(2,26,58,0.95)';
+                    navbar.style.backdropFilter='blur(10px)';
+                } else{
+                    navbar.style.background=var('--bg-navy');
+                    navbar.style.backdropFilter='none';
+                }
+            });
+        }
+        function showNotification(message,type='info'){
+            const existing=document.querySelectorAll('.notification');
+            existing.forEach(n=>n.remove());
+            const notification=document.createElement('div');
+            notification.className=`notification notification-${type}`;
+            notification.setAttribute('role','status');
+            notification.setAttribute('aria-live','polite');
+            notification.textContent=message;
+            document.body.appendChild(notification);
+            setTimeout(()=>{notification.style.opacity='1';notification.style.transform='translateY(0)';},100);
+            setTimeout(()=>{
+                notification.style.opacity='0';notification.style.transform='translateY(-20px)';
+                setTimeout(()=>{notification.parentElement&&notification.remove();},300);
+            },3000);
+        }
+        window.showNotification=showNotification; // For demo preview buttons
+    </script>
+</body>
+</html>
